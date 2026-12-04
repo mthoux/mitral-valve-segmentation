@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 from model import UNet
 from paths import TEST_PKL, CHECKPOINTS_DIR, SUBMISSIONS_DIR
 
-RUN_NAME = "unet_simple_v1"          # the run to predict with: same name as in train.py
+RUN_NAME = "unet_double_conv_v1"          # the run to predict with: same name as in train.py
 CHECKPOINT = CHECKPOINTS_DIR / f"{RUN_NAME}.pt"
 SUBMISSION_NAME = RUN_NAME           # the CSV gets the name of the run it comes from
 SIZE = 256                           # must be the size the model was trained on

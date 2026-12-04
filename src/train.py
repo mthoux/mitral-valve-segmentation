@@ -18,8 +18,8 @@ from paths import CHECKPOINTS_DIR, LOGS_DIR, FIGURES_DIR
 # ---------------------------------------------------------------------------
 # Settings (hyperparameters): change them here to run other experiments
 # ---------------------------------------------------------------------------
-RUN_NAME = "unet_simple_v2_visualized"  # CHANGE IT for every new run (same name in predict.py and EXPERIMENTS.md)
-LIVE_VIEW = True     # True: window showing the predicted masks after every epoch + GIF at the end
+RUN_NAME = "unet_double_conv_v1"  # CHANGE IT for every new run (same name in predict.py and EXPERIMENTS.md)
+LIVE_VIEW = False     # True: window showing the predicted masks after every epoch + GIF at the end
 EPOCHS = 40         # number of full passes over the training data
 BATCH_SIZE = 8       # pairs per batch
 LR = 1e-3            # learning rate: size of each weight update
