@@ -1,0 +1,16 @@
+# Python environment and cache
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data: course files (not ours to redistribute) and anything generated from them
+data/
+
+# Generated results: weights, submissions, figures
+outputs/
+
+# macOS / editors
+.DS_Store
+.vscode/
+.idea/
