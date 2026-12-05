@@ -10,10 +10,10 @@ import torch
 from matplotlib.figure import Figure
 from torch.utils.data import DataLoader
 
-from dataset import load_split, MitralDataset
-from model import UNet
-from losses import SegmentationLoss, iou, logits_to_mask
-from paths import CHECKPOINTS_DIR, LOGS_DIR, FIGURES_DIR
+from mvseg.config import CHECKPOINTS_DIR, LOGS_DIR, FIGURES_DIR
+from mvseg.data import load_split, MitralDataset
+from mvseg.losses import SegmentationLoss, iou, logits_to_mask
+from mvseg.model import UNet
 
 # ---------------------------------------------------------------------------
 # Settings (hyperparameters): change them here to run other experiments
@@ -141,7 +141,7 @@ history = []  # one dict per epoch: the numbers we want to plot
 
 live_view = None
 if LIVE_VIEW:
-    from visualize import LiveView  # imported only when used: the live view is optional
+    from mvseg.visualize import LiveView  # imported only when used: the live view is optional
     live_view = LiveView(val_images, val_masks, val_names,
                          save_dir=FIGURES_DIR / f"{RUN_NAME}_live", run_name=RUN_NAME)
 

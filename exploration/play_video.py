@@ -1,20 +1,15 @@
 import sys
-from pathlib import Path
-import pickle, gzip
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib import animation
 from matplotlib.patches import Rectangle
 
-
-def load_zipped_pickle(filename):
-    with gzip.open(filename, 'rb') as f:
-        return pickle.load(f)
+from mvseg.config import TRAIN_PKL
+from mvseg.io import load_zipped_pickle
 
 
 idx = int(sys.argv[1]) if len(sys.argv) > 1 else 0
-RAW_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"  # project/data/raw
-train = load_zipped_pickle(RAW_DIR / "train.pkl")
+train = load_zipped_pickle(TRAIN_PKL)
 d = train[idx]
 video, label, box, frames = d['video'], d['label'], d['box'], d['frames']
 n_frames = video.shape[2]

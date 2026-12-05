@@ -5,20 +5,12 @@ of each video, resizes them to 256x256 and saves everything in one small file:
 data/processed/train_256.npz. Training scripts then load this file instead of train.pkl.
 """
 import os
-import pickle, gzip
 import numpy as np
 import cv2
 import matplotlib.pyplot as plt
 
-from paths import TRAIN_PKL, PROCESSED_DIR, TRAIN_NPZ, FIGURES_DIR
-
-SIZE = 256  # every image and mask is resized to SIZE x SIZE (the U-Net input size)
-
-
-def load_zipped_pickle(filename):
-    # The .pkl files are gzip-compressed pickles: open with gzip, then unpickle
-    with gzip.open(filename, 'rb') as f:
-        return pickle.load(f)
+from mvseg.config import SIZE, TRAIN_PKL, PROCESSED_DIR, TRAIN_NPZ, FIGURES_DIR
+from mvseg.io import load_zipped_pickle
 
 
 def resize_pair(image, mask):

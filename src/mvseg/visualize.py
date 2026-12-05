@@ -1,6 +1,6 @@
 """Optional live view of the training: see the predicted masks change epoch after epoch.
 
-Used by train.py when LIVE_VIEW = True. After every epoch it:
+Used by scripts/train.py when LIVE_VIEW = True. After every epoch it:
   - predicts one frame of each validation video,
   - draws the true mask (green), the prediction (red) and their overlap (yellow),
   - plots the validation IoU so far,
@@ -13,7 +13,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 from PIL import Image
 
-from losses import iou, logits_to_mask
+from mvseg.losses import iou, logits_to_mask
 
 GREEN = [0.0, 1.0, 0.0]   # true mask only (missed by the model)
 RED = [1.0, 0.0, 0.0]     # prediction only (false alarm)

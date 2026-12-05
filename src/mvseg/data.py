@@ -2,7 +2,7 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset, DataLoader
 
-from paths import TRAIN_NPZ
+from mvseg.config import TRAIN_NPZ
 
 
 def load_split(n_val_videos=5, seed=42):
@@ -15,7 +15,7 @@ def load_split(n_val_videos=5, seed=42):
       val_names[i] = name of the video that validation pair i comes from
       (needed to compute the IoU per video, like Kaggle does)
     """
-    # 1) Load the file created by prepare_data.py
+    # 1) Load the file created by scripts/prepare_data.py
     data = np.load(TRAIN_NPZ)
     images = data['images']      # (195, 256, 256) uint8
     masks = data['masks']        # (195, 256, 256) uint8 (0 or 1)
@@ -74,7 +74,7 @@ class MitralDataset(Dataset):
         return image, mask
 
 
-# Quick check, only runs with "python dataset.py"
+# Quick check, only runs with "python -m mvseg.data"
 if __name__ == "__main__":
     train_images, train_masks, val_images, val_masks, val_names = load_split()
 
@@ -100,7 +100,7 @@ if __name__ == "__main__":
     print("one batch of masks :", tuple(masks_batch.shape))
 
     # --- Plug it into the model: does a real batch go through the U-Net? ---
-    from model import UNet
+    from mvseg.model import UNet
     model = UNet()
     output = model(images_batch)
     print("model output       :", tuple(output.shape))

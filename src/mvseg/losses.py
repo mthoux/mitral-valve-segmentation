@@ -68,7 +68,7 @@ class SegmentationLoss(nn.Module):
         return self.bce(logits, target) + dice_loss(logits, target)
 
 
-# Quick checks, only runs with "python losses.py"
+# Quick checks, only runs with "python -m mvseg.losses"
 if __name__ == "__main__":
     # --- IoU on a small example you can check by hand ---
     pred = torch.tensor([[1, 1, 0, 0],
@@ -90,8 +90,8 @@ if __name__ == "__main__":
 
     # --- On a real batch with the untrained U-Net ---
     from torch.utils.data import DataLoader
-    from dataset import load_split, MitralDataset
-    from model import UNet
+    from mvseg.data import load_split, MitralDataset
+    from mvseg.model import UNet
     train_images, train_masks, _, _, _ = load_split()
     images, masks = next(iter(DataLoader(MitralDataset(train_images, train_masks), batch_size=8)))
     logits = UNet()(images)

@@ -4,28 +4,22 @@ Uses the weights saved by train.py (outputs/checkpoints/<RUN_NAME>.pt).
 Output: outputs/submissions/<RUN_NAME>.csv + a visual check image.
 """
 import os
-import pickle, gzip
 import numpy as np
 import pandas as pd
 import cv2
 import torch
 import matplotlib.pyplot as plt
 
-from model import UNet
-from paths import TEST_PKL, CHECKPOINTS_DIR, SUBMISSIONS_DIR
+from mvseg.config import SIZE, TEST_PKL, CHECKPOINTS_DIR, SUBMISSIONS_DIR
+from mvseg.io import load_zipped_pickle, mask_to_runs, runs_to_mask
+from mvseg.model import UNet
 
 RUN_NAME = "unet_double_conv_v1"          # the run to predict with: same name as in train.py
 CHECKPOINT = CHECKPOINTS_DIR / f"{RUN_NAME}.pt"
 SUBMISSION_NAME = RUN_NAME           # the CSV gets the name of the run it comes from
-SIZE = 256                           # must be the size the model was trained on
 BATCH_SIZE = 16                      # frames sent to the model at once (only speed matters here)
 
 device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
-
-
-def load_zipped_pickle(filename):
-    with gzip.open(filename, 'rb') as f:
-        return pickle.load(f)
 
 
 @torch.no_grad()  # prediction only: no gradients needed
@@ -55,30 +49,6 @@ def predict_video(model, video):
         prob_full = cv2.resize(probs[f], (W, H), interpolation=cv2.INTER_LINEAR)
         mask[:, :, f] = prob_full > 0.5
     return mask
-
-
-def mask_to_runs(mask):
-    """Encode a mask in the Kaggle format: list of (start, length) runs of 1s
-    in the flattened mask (same idea as get_sequences in task3.ipynb, but vectorized).
-
-    Note: mask has shape (H, W, n_frames) and numpy flattens the LAST axis fastest,
-    so consecutive indices = the same pixel in consecutive frames.
-    """
-    flat = mask.flatten().astype(np.int8)
-    # Pad with a 0 at both ends so every run has a clear start and end
-    padded = np.concatenate([[0], flat, [0]])
-    changes = np.diff(padded)              # +1 where a run of 1s starts, -1 just after it ends
-    starts = np.where(changes == 1)[0]     # index of the first 1 of each run
-    ends = np.where(changes == -1)[0]      # index just after the last 1 of each run
-    return starts, ends - starts
-
-
-def runs_to_mask(starts, lengths, shape):
-    """Inverse of mask_to_runs: used only to check that the encoding is correct."""
-    flat = np.zeros(np.prod(shape), dtype=bool)
-    for s, l in zip(starts, lengths):
-        flat[s:s + l] = True
-    return flat.reshape(shape)
 
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,20 @@
+# Describes the project so pip can install it.
+# `pip install -e .` installs the package `mvseg` (the code in src/mvseg/) in "editable" mode:
+# Python reads the files directly from src/mvseg/, so code changes apply immediately.
+
+[project]
+name = "mvseg"                       # mitral valve segmentation: the name used in `import mvseg`
+version = "0.1.0"
+description = "U-Net from scratch in PyTorch to segment the mitral valve in echocardiography videos"
+requires-python = ">=3.10"
+# Libraries the package needs. Exact tested versions are pinned in requirements.txt.
+dependencies = ["torch", "numpy", "opencv-python", "pandas", "matplotlib"]
+
+# Which tool builds/installs the package (setuptools = the standard one)
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+# Where the package code is: look for packages inside src/ (the "src layout")
+[tool.setuptools.packages.find]
+where = ["src"]

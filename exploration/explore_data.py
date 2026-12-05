@@ -1,17 +1,11 @@
-import pickle, gzip
-from pathlib import Path
 import numpy as np
 
-
-def load_zipped_pickle(filename):
-    # The .pkl files are gzip-compressed pickles: open with gzip, then unpickle
-    with gzip.open(filename, 'rb') as f:
-        return pickle.load(f)
+from mvseg.config import TRAIN_PKL, TEST_PKL
+from mvseg.io import load_zipped_pickle
 
 
-RAW_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"  # project/data/raw
-train = load_zipped_pickle(RAW_DIR / "train.pkl")
-test = load_zipped_pickle(RAW_DIR / "test.pkl")
+train = load_zipped_pickle(TRAIN_PKL)
+test = load_zipped_pickle(TEST_PKL)
 
 print("=== TRAIN ===")
 for d in train:
